@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   transform:translateX(-50%) rotate(var(--r,0deg));
   transition:transform .4s ease;
 }
-.tree .p img{width:100%;aspect-ratio:1/1.15;object-fit:cover;border-radius:1px}
+.tree .p img{width:100%;aspect-ratio:1/1.15;object-fit:contain;background:var(--cream);border-radius:1px}
 .tree .p::before{ /* خيط التعليق */
   content:"";position:absolute;left:50%;top:-13px;width:1px;height:13px;
   background:linear-gradient(180deg,rgba(216,179,104,.15),rgba(216,179,104,.6));
@@ -327,7 +327,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .frame::before{
   content:"";position:absolute;inset:5px;border:1px solid rgba(169,133,59,.45);border-radius:2px;pointer-events:none;
 }
-.frame img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:1px}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:1px}
 .month .cap{
   font-family:var(--display);font-size:15.5px;color:rgba(248,239,222,.78);margin:16px 0 0;max-width:300px;
 }
@@ -578,3 +578,11 @@ body.locked #lock,body.locked #gift{touch-action:none}
   -webkit-mask-image:radial-gradient(white,black);
   mask-image:radial-gradient(white,black)}
 .vinyl .label{width:calc(var(--d) * .38);height:calc(var(--d) * .38)}
+
+/* ---- الرسالة: حروف عربي متصلة بالكامل بدون أي تقطيع أو قص ---- */
+.letter-card,.letter-card .lines,.letter-card .lines p,.letter-foot{
+  letter-spacing:0 !important;word-spacing:normal;
+  font-kerning:normal;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;font-variant-ligatures:common-ligatures;
+}
+.letter-card .lines p{overflow:visible;padding:.12em 0;overflow-wrap:break-word;white-space:normal}

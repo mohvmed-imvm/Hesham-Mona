@@ -4,7 +4,7 @@
 const CONFIG = {
   from: "منى",
   to:   "هشام",
-  password: "612",
+  password: "612",   // اكتب أي عدد أرقام تحب — الخانات بتتظبط لوحدها
   target: "2027-01-01T00:00:00+02:00"   // نص ليلة راس السنة بتوقيت القاهرة
 };
 /* ================================================================== */
@@ -29,7 +29,21 @@ const CONFIG = {
   }
 
   /* ---------- ١) شاشة القفل ---------- */
-  var dots = Array.prototype.slice.call(document.querySelectorAll("#dots i"));
+  /* عدد الخانات بيتحدد أوتوماتيك من طول الباسورد في CONFIG */
+  var LEN = String(CONFIG.password).length;
+  var dotsBox = document.getElementById("dots");
+  dotsBox.innerHTML = "";
+  for (var di = 0; di < LEN; di++) dotsBox.appendChild(document.createElement("i"));
+  var dots = Array.prototype.slice.call(dotsBox.querySelectorAll("i"));
+  (function fitField() {
+    var f = document.getElementById("pwField");
+    if (!f || LEN <= 4) return;
+    var vw = document.documentElement.clientWidth || 360;
+    var w = Math.min(Math.max(180, LEN * 24 + 56), vw * 0.88);
+    f.style.width = w + "px";
+    var gap = Math.floor((w - 44 - LEN * 9) / (LEN - 1));
+    dotsBox.style.gap = Math.max(4, Math.min(15, gap)) + "px";
+  })();
   var openBtn = document.getElementById("openBtn");
   var pwErr = document.getElementById("pwErr");
   var keypad = document.getElementById("keypad");
@@ -56,9 +70,9 @@ const CONFIG = {
 
   function paint() {
     dots.forEach(function (d, i) { d.classList.toggle("on", i < entry.length); });
-    openBtn.classList.toggle("ready", entry.length === 3);
+    openBtn.classList.toggle("ready", entry.length === LEN);
     var pwField = document.getElementById("pwField");
-    if (pwField) pwField.classList.toggle("ready", entry.length === 3);
+    if (pwField) pwField.classList.toggle("ready", entry.length === LEN);
   }
   function fail() {
     keypad.classList.add("shake");
@@ -91,7 +105,7 @@ const CONFIG = {
   }
   function submit() {
     if (unlocked) return;
-    if (entry.length < 3) { pwErr.classList.add("show"); setTimeout(function(){pwErr.classList.remove("show");},1800); return; }
+    if (entry.length < LEN) { pwErr.classList.add("show"); setTimeout(function(){pwErr.classList.remove("show");},1800); return; }
     if (entry === CONFIG.password) succeed(); else fail();
   }
 
@@ -100,7 +114,7 @@ const CONFIG = {
     if (!b || unlocked) return;
     var k = b.getAttribute("data-k");
     if (k === "del") { entry = entry.slice(0, -1); }
-    else if (entry.length < 3) { entry += k; }
+    else if (entry.length < LEN) { entry += k; }
     paint();
   });
   openBtn.addEventListener("click", submit);
@@ -108,7 +122,7 @@ const CONFIG = {
     if (!opened && (e.key === " " || e.key === "PageDown" || e.key === "PageUp" || e.key === "ArrowDown" ||
         e.key === "ArrowUp" || e.key === "Home" || e.key === "End")) { e.preventDefault(); return; }
     if (unlocked) return;
-    if (/^[0-9]$/.test(e.key)) { if (entry.length < 3) entry += e.key; paint(); }
+    if (/^[0-9]$/.test(e.key)) { if (entry.length < LEN) entry += e.key; paint(); }
     else if (e.key === "Backspace") { entry = entry.slice(0, -1); paint(); }
     else if (e.key === "Enter") { submit(); }
   });
